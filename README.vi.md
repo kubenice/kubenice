@@ -13,9 +13,6 @@ Tất cả chạy trên Kubernetes. Phần đó trình cài đặt lo, chưa bi�
 
 ## Cài đặt
 
-> [!NOTE]
-> Bản công khai đầu tiên là 0.2.0, chưa phát hành, nên các lệnh bên dưới chưa chạy được. Muốn nhận email khi có bản này thì chọn **Watch → Custom → Releases** ở đầu trang.
-
 Trên một server Linux có systemd:
 
 ```sh

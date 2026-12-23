@@ -13,9 +13,6 @@ It all runs on Kubernetes. The installer sets that up, and you can use KubeNice 
 
 ## Install
 
-> [!NOTE]
-> The first public version, 0.2.0, is not out yet, and the commands below need it. To get an email when it is, choose **Watch → Custom → Releases** at the top of this page.
-
 On a Linux server with systemd:
 
 ```sh
