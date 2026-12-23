@@ -8,7 +8,7 @@ This page is about KubeNice's own data. Backups of your databases are separate: 
 
 KubeNice writes a copy of its data store every 24 hours and keeps the 7 newest in `backups/` inside its data directory `/data`. It keeps fewer when the volume is short of space. A copy is one SQLite file named after its UTC time, such as `kubenice-20261222T100509Z.db`.
 
-**Platform → Overview → KubeNice data copies** lists the copies. **Copy now** makes one right away, for example before a risky change, and **Download** saves one to your computer. Both need the permission `platform:manage` and are recorded in the audit log.
+**Platform → Setup & updates → KubeNice data copies** lists the copies. **Copy now** makes one right away, for example before a risky change, and **Download** saves one to your computer. Both need the permission `platform:manage` and are recorded in the audit log.
 
 The copies are on the same volume as the data they protect. They help when the data store is damaged or someone made a mistake. If the volume itself is lost, only a copy you downloaded helps, so download one regularly and keep it somewhere else.
 
@@ -257,7 +257,7 @@ Continue with [Check the result](#check-the-result).
 ## Check the result
 
 1. Sign in with an account and password from the time of the copy. The admin password that a new install generated does not apply: the accounts come from the copy.
-2. Open **Platform → Nodes → SSH access**. When KubeNice can sign in to the nodes, the stored credentials work and the key is the right one.
+2. Open **Platform → Setup & updates → SSH access**. When KubeNice can sign in to the nodes, the stored credentials work and the key is the right one.
 3. If KubeNice does not start and its log says `decrypt stored cluster`, or credentials do not work, it is running with another key. Put the right key in place and restart it.
 4. On a new cluster, enter the secrets of your notification channels again.
 

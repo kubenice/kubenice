@@ -31,7 +31,7 @@ KubeNice is ready.
 
 Your first database is three steps away:
 
-1. Sign in, open **Platform → Nodes**, choose **Initialize KubeBlocks** and tick the engines you want.
+1. Sign in, open **Platform → Setup & updates**, choose **Initialize KubeBlocks** and tick the engines you want.
 2. Create a project.
 3. Choose **Create database**.
 
@@ -91,6 +91,7 @@ Projects and roles decide who sees and changes what, and the audit log keeps eve
 - [Installing KubeNice](docs/install.md): other ways to install, more servers, updating, uninstalling
 - [Deploying an app from Git](docs/deploy-from-git.md)
 - [Activity, users and databases inside PostgreSQL and MySQL](docs/database-users.md)
+- [Terminals in apps and databases](docs/terminal.md)
 - [When a server dies](docs/node-failure.md)
 - [Backing up KubeNice itself](docs/backup-restore.md)
 - [All settings](docs/configuration.md)

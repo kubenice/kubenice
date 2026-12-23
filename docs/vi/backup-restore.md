@@ -8,7 +8,7 @@ Trang này nói về dữ liệu của chính KubeNice. Backup của các databa
 
 Cứ 24 giờ KubeNice ghi một bản sao dữ liệu của nó và giữ 7 bản mới nhất trong `backups/`, bên trong thư mục dữ liệu `/data`. Volume sắp đầy thì nó giữ ít hơn. Mỗi bản sao là một file SQLite đặt tên theo giờ UTC, ví dụ `kubenice-20261222T100509Z.db`.
 
-**Nền tảng → Tổng quan → Bản sao dữ liệu KubeNice** liệt kê các bản sao. **Sao lưu ngay** tạo một bản tức thì, ví dụ trước khi thay đổi gì đó rủi ro. **Tải về** lưu một bản về máy mình. Cả hai cần quyền `platform:manage` và được ghi vào audit log.
+**Nền tảng → Cài đặt & cập nhật → Bản sao dữ liệu KubeNice** liệt kê các bản sao. **Sao lưu ngay** tạo một bản tức thì, ví dụ trước khi thay đổi gì đó rủi ro. **Tải về** lưu một bản về máy mình. Cả hai cần quyền `platform:manage` và được ghi vào audit log.
 
 Các bản sao nằm cùng volume với dữ liệu gốc. Chúng có ích khi dữ liệu hỏng hoặc ai đó làm nhầm. Mất cả volume thì chỉ còn bản đã tải về, nên hãy tải định kỳ và cất ở chỗ khác.
 
@@ -257,7 +257,7 @@ Làm tiếp phần [Kiểm tra kết quả](#kiểm-tra-kết-quả).
 ## Kiểm tra kết quả
 
 1. Đăng nhập bằng tài khoản và mật khẩu của thời điểm tạo bản sao. Mật khẩu admin mà lần cài mới sinh ra không dùng được, vì tài khoản lấy từ bản sao.
-2. Mở **Nền tảng → Node → Truy cập SSH**. KubeNice vào được các node nghĩa là credential đọc được và key đúng.
+2. Mở **Nền tảng → Cài đặt & cập nhật → Truy cập SSH**. KubeNice vào được các node nghĩa là credential đọc được và key đúng.
 3. KubeNice không chạy và log có dòng `decrypt stored cluster`, hoặc credential không dùng được, nghĩa là nó đang chạy với key khác. Đặt đúng key rồi khởi động lại.
 4. Trên cluster mới, nhập lại secret của các kênh thông báo.
 

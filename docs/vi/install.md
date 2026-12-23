@@ -43,9 +43,9 @@ curl -fsSL https://raw.githubusercontent.com/kubenice/kubenice/main/install.sh |
 
 ## Mấy bước đầu trên console
 
-1. Vào **Nền tảng → Node**, bấm **Khởi tạo KubeBlocks** rồi chọn engine. Valkey, MariaDB, RustFS, NATS, Memcached và Typesense thì cài sau, ở trang **Engine**. Nếu hộp thoại hỏi địa chỉ server, chạy lệnh ở mục **Chuẩn bị máy đích** trên một server control plane rồi nhập địa chỉ của nó.
+1. Vào **Nền tảng → Cài đặt & cập nhật**, bấm **Khởi tạo KubeBlocks** rồi chọn engine. Valkey, MariaDB, RustFS, NATS, Memcached và Typesense thì cài sau, ở trang **Engine**. Nếu hộp thoại hỏi địa chỉ server, chạy lệnh ở mục **Chuẩn bị máy đích** trên một server control plane rồi nhập địa chỉ của nó.
 2. Tạo project, rồi tạo database trong project đó.
-3. Trước khi chạy production, mở **Nền tảng → Sẵn sàng production**. Trang này liệt kê những gì còn thiếu, chỗ nào sửa được ngay thì có nút sửa.
+3. Trước khi chạy production, mở **Nền tảng → Cài đặt & cập nhật → Sẵn sàng production**. Trang này liệt kê những gì còn thiếu, chỗ nào sửa được ngay thì có nút sửa.
 
 ## Thêm server
 
@@ -118,7 +118,7 @@ kubectl port-forward --namespace kubenice-system svc/kubenice 8080:8080
 
 ## Cập nhật
 
-**Nền tảng → Cập nhật** cho biết bản đang chạy và bản mới nhất. Cứ 6 tiếng KubeNice tìm bản mới một lần. Bấm **Cập nhật lên** thì KubeNice sao lưu dữ liệu của nó rồi chạy Helm. Console tạm ngừng khoảng một phút. Bản mới không chạy được thì Helm quay về bản cũ và trang này báo lại.
+**Nền tảng → Cài đặt & cập nhật → Cập nhật** cho biết bản đang chạy và bản mới nhất. Cứ 6 tiếng KubeNice tìm bản mới một lần. Bấm **Cập nhật lên** thì KubeNice sao lưu dữ liệu của nó rồi chạy Helm. Console tạm ngừng khoảng một phút. Bản mới không chạy được thì Helm quay về bản cũ và trang này báo lại.
 
 Chạy lại script cài cũng cập nhật như vậy, chỉ khác là không sao lưu trước. Dùng Helm cũng thế:
 
@@ -133,7 +133,7 @@ Nút cập nhật dùng ServiceAccount `kubenice-updater`, có quyền quản tr
 
 ## SSH key của KubeNice
 
-Private key chỉ nằm trong dữ liệu của KubeNice. **Nền tảng → Node → Truy cập SSH** cho biết KubeNice có đăng nhập được vào từng server không, còn **Đổi key** thì thay key trên mọi server.
+Private key chỉ nằm trong dữ liệu của KubeNice. **Nền tảng → Cài đặt & cập nhật → Truy cập SSH** cho biết KubeNice có đăng nhập được vào từng server không, còn **Đổi key** thì thay key trên mọi server.
 
 Cài lại KubeNice mà không có dữ liệu cũ thì key cũng mới. Chạy lại lệnh ở mục **Chuẩn bị máy đích** trên mọi server, rồi xóa key cũ khỏi `~kubenice/.ssh/authorized_keys`. Chưa làm thì sẽ gặp lỗi `ssh: unable to authenticate`.
 

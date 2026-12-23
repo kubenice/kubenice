@@ -31,7 +31,7 @@ KubeNice is ready.
 
 Còn ba bước nữa là có database đầu tiên:
 
-1. Đăng nhập, vào **Nền tảng → Node**, bấm **Khởi tạo KubeBlocks** rồi tích chọn engine cần dùng.
+1. Đăng nhập, vào **Nền tảng → Cài đặt & cập nhật**, bấm **Khởi tạo KubeBlocks** rồi tích chọn engine cần dùng.
 2. Tạo một project.
 3. Bấm **Tạo database**.
 
@@ -91,6 +91,7 @@ Ai xem được gì, sửa được gì là theo project và vai trò, mọi tha
 - [Cài KubeNice](docs/vi/install.md): các cách cài khác, thêm server, cập nhật, gỡ bỏ
 - [Deploy ứng dụng từ Git](docs/vi/deploy-from-git.md)
 - [Hoạt động, user và database bên trong PostgreSQL và MySQL](docs/vi/database-users.md)
+- [Terminal trong ứng dụng và database](docs/vi/terminal.md)
 - [Khi một server chết](docs/vi/node-failure.md)
 - [Backup dữ liệu của chính KubeNice](docs/vi/backup-restore.md)
 - [Toàn bộ cài đặt](docs/vi/configuration.md)

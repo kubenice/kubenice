@@ -30,6 +30,7 @@ Lúc khởi động, server kiểm tra mọi giá trị. Có giá trị sai thì
 | `--shutdown-timeout` | `KUBENICE_SHUTDOWN_TIMEOUT` | `15s` | Khi server dừng, các request đang chạy được thêm bao lâu để xong. |
 | `--admin-password` | `KUBENICE_ADMIN_PASSWORD` | trống | Mật khẩu ban đầu của tài khoản `admin`. |
 | `--secret-key` | `KUBENICE_SECRET_KEY` | trống | Key AES-256 dài 32 byte (64 ký tự hex hoặc base64) để mã hóa SSH key, kubeconfig và join token đã lưu. Để trống thì KubeNice tự sinh và đọc `<data-dir>/master.key` (`0600`). |
+| `--terminal` | `KUBENICE_TERMINAL` | `false` | `true` hoặc `false`. Bật lên thì những người được admin cho phép mở được shell trong container của app và database. Cài bằng Helm chart thì đặt `terminal.enabled=true`, chart sẽ cấp luôn quyền `pods/exec` trong namespace của các project. |
 | `--metrics-url` | `KUBENICE_METRICS_URL` | trống | URL của query API tương thích Prometheus. Để trống thì KubeNice dùng kho metrics cài bằng nút **Bật giám sát** trên console, nếu có. |
 | `--metrics-bearer-token-file` | `KUBENICE_METRICS_BEARER_TOKEN_FILE` | trống | File chứa bearer token của nguồn metrics. |
 | `--metrics-ca-file` | `KUBENICE_METRICS_CA_FILE` | trống | CA bundle đã ký chứng chỉ TLS của nguồn metrics. |
@@ -56,7 +57,7 @@ Thời lượng viết theo cú pháp Go, như `30m` hoặc `2h`, và phải l�
 
 Có đường dẫn kubeconfig (từ flag, `KUBENICE_KUBECONFIG` hoặc `KUBECONFIG`) thì server dùng file đó với context ở `--kube-context`, không đặt thì dùng context hiện tại của file. Không có đường dẫn thì server dùng service account khi chạy trong pod, hoặc cluster đang quản lý được lưu trong SQLite. Không có cái nào thì server chạy ở chế độ chưa cấu hình, để quản trị viên đăng nhập rồi tạo cluster `k3s` qua SSH hoặc kết nối một `kubeconfig` ở Nền tảng > Node. Đặt `--kube-context` mà không có đường dẫn kubeconfig thì báo lỗi.
 
-Khi chạy trong cluster, KubeNice không có quyền đọc Secret trên cả cluster. Nếu đặt `--project-cluster-role`, nó tạo RoleBinding `kubenice-project` tới ClusterRole đó trong namespace của project lúc tạo hoặc nhận project, xóa khi xóa project, và lúc khởi động thì tạo lại những cái bị thiếu. Có đường dẫn kubeconfig thì nó dùng quyền của user trong kubeconfig và bỏ qua RoleBinding. User đó cần quyền `create` trên `pods/portforward` trong namespace của các project để KubeNice xem được session và quản lý user bên trong database.
+Khi chạy trong cluster, KubeNice không có quyền đọc Secret trên cả cluster. Nếu đặt `--project-cluster-role`, nó tạo RoleBinding `kubenice-project` tới ClusterRole đó trong namespace của project lúc tạo hoặc nhận project, xóa khi xóa project, và lúc khởi động thì tạo lại những cái bị thiếu. Có đường dẫn kubeconfig thì nó dùng quyền của user trong kubeconfig và bỏ qua RoleBinding. User đó cần quyền `create` trên `pods/portforward` trong namespace của các project để KubeNice xem được session và quản lý user bên trong database, và quyền `create` trên `pods/exec` nếu dùng [terminal](terminal.md).
 
 ### Mật khẩu admin
 

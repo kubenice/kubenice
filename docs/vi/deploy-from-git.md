@@ -115,6 +115,8 @@ volumes:
 
 Hai Git app trong cùng project không thể cùng có service `db`. Đặt một trong hai sang project khác.
 
+`depends_on` quyết định thứ tự deploy. Tab **Sơ đồ** của project cũng dựa vào đó để hiện service nào "cần" service nào.
+
 ### Swarm stack
 
 File YAML có chữ `stack` trong tên được đọc như file Compose. File dưới `secrets:` nằm ở `/run/secrets/`, còn `configs:` nằm ở đường dẫn ghi trong file. Cái nào là `external` thì KubeNice hỏi nội dung.

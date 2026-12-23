@@ -30,6 +30,7 @@ The server checks every value at start-up. If one is invalid, it prints the flag
 | `--shutdown-timeout` | `KUBENICE_SHUTDOWN_TIMEOUT` | `15s` | Time allowed for in-flight requests when the server stops. |
 | `--admin-password` | `KUBENICE_ADMIN_PASSWORD` | empty | Initial password of the `admin` account. |
 | `--secret-key` | `KUBENICE_SECRET_KEY` | empty | 32-byte AES-256 key (64 hex characters or base64) encrypting stored SSH keys, kubeconfigs and cluster join tokens. When empty, KubeNice generates and loads `<data-dir>/master.key` (`0600`). |
+| `--terminal` | `KUBENICE_TERMINAL` | `false` | `true` or `false`. Lets people an administrator chooses open a shell in the containers of apps and databases. With the Helm chart, set `terminal.enabled=true`, which also grants `pods/exec` in project namespaces. |
 | `--metrics-url` | `KUBENICE_METRICS_URL` | empty | Prometheus-compatible query API URL. When empty, KubeNice uses the store installed by **Enable monitoring** in the console, if there is one. |
 | `--metrics-bearer-token-file` | `KUBENICE_METRICS_BEARER_TOKEN_FILE` | empty | File holding the bearer token for the metrics source. |
 | `--metrics-ca-file` | `KUBENICE_METRICS_CA_FILE` | empty | CA bundle that signs the metrics source's TLS certificate. |
@@ -56,7 +57,7 @@ Durations use Go syntax, such as `30m` or `2h`, and must be greater than 0. The 
 
 With a kubeconfig path (from the flag, `KUBENICE_KUBECONFIG` or `KUBECONFIG`), the server uses that file and the context from `--kube-context`, or the file's current context. With no path, it uses the in-cluster service account when running in a pod, or the active managed cluster stored in SQLite. With none of these available, the server starts in unconfigured mode so an administrator can sign in and bootstrap a `k3s` cluster over SSH or connect a `kubeconfig` from Platform > Nodes. Setting `--kube-context` without a kubeconfig path is an error.
 
-In the cluster, KubeNice has no cluster-wide access to Secrets. When `--project-cluster-role` is set, it creates RoleBinding `kubenice-project` to that ClusterRole in a project's namespace when the project is created or adopted, deletes it when the project is deleted, and recreates any missing ones at start-up. With a kubeconfig path it acts as the kubeconfig user and skips the RoleBindings. That user needs `create` on `pods/portforward` in the project namespaces for KubeNice to show the sessions of databases and manage the users inside them.
+In the cluster, KubeNice has no cluster-wide access to Secrets. When `--project-cluster-role` is set, it creates RoleBinding `kubenice-project` to that ClusterRole in a project's namespace when the project is created or adopted, deletes it when the project is deleted, and recreates any missing ones at start-up. With a kubeconfig path it acts as the kubeconfig user and skips the RoleBindings. That user needs `create` on `pods/portforward` in the project namespaces for KubeNice to show the sessions of databases and manage the users inside them, and `create` on `pods/exec` there for [terminals](terminal.md).
 
 ### Admin password
 

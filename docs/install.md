@@ -43,9 +43,9 @@ curl -fsSL https://raw.githubusercontent.com/kubenice/kubenice/main/install.sh |
 
 ## First steps in the console
 
-1. Open **Platform → Nodes**, choose **Initialize KubeBlocks** and pick your engines. Valkey, MariaDB, RustFS, NATS, Memcached and Typesense come later, from the **Engines** page. If the dialog asks for a server, run the command under **Prepare target host** on one of your control-plane servers and enter its address.
+1. Open **Platform → Setup & updates**, choose **Initialize KubeBlocks** and pick your engines. Valkey, MariaDB, RustFS, NATS, Memcached and Typesense come later, from the **Engines** page. If the dialog asks for a server, run the command under **Prepare target host** on one of your control-plane servers and enter its address.
 2. Create a project, then a database in it.
-3. Before production, open **Platform → Readiness**. It lists what is missing, with a fix you can start from the page where there is one.
+3. Before production, open **Platform → Setup & updates → Readiness**. It lists what is missing, with a fix you can start from the page where there is one.
 
 ## Add a server
 
@@ -118,7 +118,7 @@ kubectl port-forward --namespace kubenice-system svc/kubenice 8080:8080
 
 ## Update
 
-**Platform → Updates** shows the installed and the latest version. KubeNice looks for a new one every 6 hours. **Update to** makes a copy of KubeNice's data and then runs Helm. The console is away for about a minute. If the new version does not start, Helm goes back to the old one and the page says so.
+**Platform → Setup & updates → Updates** shows the installed and the latest version. KubeNice looks for a new one every 6 hours. **Update to** makes a copy of KubeNice's data and then runs Helm. The console is away for about a minute. If the new version does not start, Helm goes back to the old one and the page says so.
 
 Running the install script again does the same without the copy. So does Helm:
 
@@ -133,7 +133,7 @@ The update button uses the ServiceAccount `kubenice-updater`, which has the righ
 
 ## KubeNice's SSH key
 
-The private key exists only in KubeNice's data. **Platform → Nodes → SSH access** shows whether KubeNice can sign in to each server, and **Change key** replaces the key on all of them.
+The private key exists only in KubeNice's data. **Platform → Setup & updates → SSH access** shows whether KubeNice can sign in to each server, and **Change key** replaces the key on all of them.
 
 If you install KubeNice again without its old data, it has a new key. Run the command under **Prepare target host** on every server, and delete the old key from `~kubenice/.ssh/authorized_keys`. Until then you see `ssh: unable to authenticate`.
 

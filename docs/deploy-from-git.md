@@ -115,6 +115,8 @@ volumes:
 
 Two Git apps in one project cannot both have a service `db`. Use another project for one of them.
 
+`depends_on` sets the order of a deployment. It is also what the project's **Map** tab shows as "needs".
+
 ### Swarm stack
 
 A YAML file with `stack` in its name is read like a Compose file. Files under `secrets:` appear in `/run/secrets/`, and `configs:` at the path the file states. KubeNice asks you for the content of those that are `external`.
