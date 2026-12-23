@@ -1,0 +1,31 @@
+KubeNice
+Copyright 2026 The KubeNice Authors
+
+KubeNice manages databases through KubeBlocks (https://kubeblocks.io) but
+contains no KubeBlocks source code.
+
+Test fixtures under internal/kubeblocks/testdata include CustomResourceDefinitions
+from the KubeBlocks project, which is licensed under Apache-2.0.
+
+Product logos under web/src/assets/logos identify the products KubeNice runs.
+Each logo is a trademark of its owner; its use here does not imply endorsement.
+The drawings come from these projects:
+
+  Dashboard Icons (https://github.com/homarr-labs/dashboard-icons), Apache-2.0:
+    actual-budget, adminer, bookstack, changedetection, clickhouse,
+    directus, draw-io, elasticsearch, etcd, excalidraw, filebrowser,
+    forgejo, freshrss, gitea, grafana, homarr, influxdb, it-tools,
+    jellyfin, kafka, keycloak, listmonk, loki, mariadb, mattermost,
+    mealie, meilisearch, memos, metabase, miniflux, minio,
+    mongo-express, mongodb, n8n, neo4j, nextcloud, nginx,
+    nginx-proxy-manager, nocodb, node-red, ntfy, ollama, open-webui,
+    opensearch, pgadmin, phpmyadmin, postgresql, prometheus, qdrant,
+    rabbitmq, redis, stirling-pdf, typesense, umami, uptime-kuma,
+    valkey, vaultwarden, victoria-metrics, wordpress
+  Devicon (https://github.com/devicons/devicon), MIT:
+    memcached, mysql, nats, pulsar
+  selfh.st icons (https://github.com/selfhst/icons), CC-BY-4.0:
+    rustfs, weaviate
+  Simple Icons (https://github.com/simple-icons/simple-icons), CC0-1.0,
+  with each brand's colour added:
+    greptimedb, milvus, neon, oceanbase-ce, rocketmq, tidb

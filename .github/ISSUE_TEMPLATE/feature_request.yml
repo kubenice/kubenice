@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a new capability or change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Steps a user would take, and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Current behaviour
+      description: What happens today, and any workaround.
+  - type: input
+    id: kubenice-version
+    attributes:
+      label: KubeNice version
+  - type: input
+    id: kubeblocks-version
+    attributes:
+      label: KubeBlocks version
+  - type: input
+    id: kubernetes
+    attributes:
+      label: Kubernetes distribution and version

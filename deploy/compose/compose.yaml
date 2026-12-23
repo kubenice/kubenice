@@ -1,0 +1,25 @@
+services:
+  kubenice:
+    image: ghcr.io/kubenice/kubenice:${KUBENICE_VERSION:-latest}
+    ports:
+      - "8080:8080"
+    environment:
+      KUBENICE_DATA_DIR: /data
+      # Set a password here, or leave it empty and read the generated one from the log.
+      KUBENICE_ADMIN_PASSWORD: ${KUBENICE_ADMIN_PASSWORD:-}
+      # The console is served over plain HTTP here.
+      KUBENICE_COOKIE_SECURE: "false"
+    volumes:
+      - kubenice-data:/data
+    read_only: true
+    # Scratch space for Git fetches and Kustomize builds.
+    tmpfs:
+      - /tmp:size=1g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  kubenice-data:
