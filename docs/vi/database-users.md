@@ -1,8 +1,8 @@
-# Hoạt động, user và database bên trong PostgreSQL và MySQL
+# Hoạt động, user và database bên trong PostgreSQL, MySQL và MariaDB
 
 [English](../database-users.md) · Tiếng Việt
 
-Trang của database PostgreSQL và MySQL có hai tab để xem bên trong. **Hoạt động** cho thấy ai đang kết nối và query nào tốn thời gian. **User** cấp cho mỗi ứng dụng một user và một database riêng, để không ứng dụng nào phải dùng tài khoản `postgres` hay `root`.
+Trang của database PostgreSQL, MySQL và MariaDB có hai tab để xem bên trong. **Hoạt động** cho thấy ai đang kết nối và query nào tốn thời gian. **User** cấp cho mỗi ứng dụng một user và một database riêng, để không ứng dụng nào phải dùng tài khoản `postgres` hay `root`.
 
 KubeNice kết nối qua Kubernetes API bằng tài khoản hệ thống của chính database, nên không cần mở database ra ngoài. Database phải đang chạy.
 
@@ -23,6 +23,8 @@ MySQL chỉ đếm query khi tham số `performance_schema` đang bật, mà Kub
 
 Khi tham số này tắt, danh sách session vẫn xem được, nhưng MySQL không cho biết session nào đang giữ khóa.
 
+MariaDB cũng tắt sẵn tham số này, RAM bao nhiêu cũng vậy, và cách bật thì giống hệt. Không cần bật, MariaDB vẫn cho biết ai đang khóa một dòng. Còn ai đang khóa cả bảng thì nó không bao giờ cho biết.
+
 PostgreSQL cần extension `pg_stat_statements` trong database `postgres`. KubeBlocks cài sẵn rồi.
 
 ## Cấp user riêng cho một ứng dụng
@@ -35,7 +37,7 @@ PostgreSQL cần extension `pg_stat_statements` trong database `postgres`. KubeB
 
 ### Database mới cho ứng dụng mới
 
-Mẫu ứng dụng nào cần MySQL hay PostgreSQL, như WordPress, thì tạo được database đi kèm. Trong form, chọn **Tạo database MySQL mới cho ứng dụng này**. Project chưa có database nào dùng được thì mục này đã được chọn sẵn. Tên, RAM và ổ đĩa sửa ngay ở đó.
+Mẫu ứng dụng nào cần database, như WordPress, thì tạo được database đi kèm. Trong form, chọn **Tạo database MySQL mới cho ứng dụng này**. Project chưa có database nào dùng được thì mục này đã được chọn sẵn. Tên, RAM và ổ đĩa sửa ngay ở đó.
 
 Bấm **Deploy** một lần là tạo cả database lẫn ứng dụng. Database chạy lên thì KubeNice tạo user cho ứng dụng, sau đó ứng dụng tự khởi động, nên đóng trang cũng được. Trong lúc chờ, trang của ứng dụng cho biết nó đang đợi database nào.
 
@@ -46,7 +48,7 @@ Quyền của user trên một database có hai loại:
 - **Toàn quyền** tạo, sửa, xóa được bảng và dữ liệu. Ở PostgreSQL, chỉ user được tạo cùng database mới có quyền này.
 - **Chỉ đọc** đọc được mọi thứ, kể cả bảng mà chủ database tạo sau này.
 
-User và quyền tạo bằng SQL client cũng hiện trong danh sách. Quyền nào không khớp hai loại trên thì KubeNice ghi là tùy chỉnh và không gỡ.
+User và quyền tạo bằng SQL client cũng hiện trong danh sách. Quyền nào không khớp hai loại trên thì KubeNice ghi là tùy chỉnh và không gỡ. Ở MariaDB, quyền cấp cho role `PUBLIC` cũng tính vào đây, vì user nào cũng có role đó.
 
 Đặt lại mật khẩu xong, ứng dụng vẫn dùng mật khẩu cũ cho tới khi khởi động lại.
 
@@ -54,7 +56,7 @@ Với MySQL chạy sau ProxySQL, KubeNice liệt kê được user nhưng không
 
 ## Xóa user hoặc database
 
-Cả hai đều bắt gõ lại tên. KubeNice không cho xóa user khi còn ứng dụng trong project đang dùng nó. Ở PostgreSQL, user còn sở hữu database hay bất cứ thứ gì khác thì cũng chưa xóa được.
+Cả hai đều bắt gõ lại tên, và đều ngắt những session còn đang mở. Với cụm MariaDB thì ngắt trên mọi server. KubeNice không cho xóa user khi còn ứng dụng trong project đang dùng nó. Ở PostgreSQL, user còn sở hữu database hay bất cứ thứ gì khác thì cũng chưa xóa được.
 
 Xóa database là mất dữ liệu, chỉ backup mới lấy lại được. Khi chính sách xoá của database là `DoNotTerminate` thì KubeNice từ chối.
 

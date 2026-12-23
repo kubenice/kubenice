@@ -61,7 +61,7 @@ Back up on a schedule and restore into a new database. Engines that support it c
 
 ![The slowest queries of a PostgreSQL database](docs/images/database-en.png)
 
-Every database comes with charts and logs. For PostgreSQL and MySQL the console also shows who is connected, which session blocks the others and which queries take the time. You can cancel a query right there. Alerts go to Telegram or a webhook.
+Every database comes with charts and logs. For PostgreSQL, MySQL and MariaDB the console also shows who is connected, which session blocks the others and which queries take the time. You can cancel a query right there. Alerts go to Telegram or a webhook.
 
 ### Run your apps beside it
 
@@ -90,7 +90,7 @@ Projects and roles decide who sees and changes what, and the audit log keeps eve
 
 - [Installing KubeNice](docs/install.md): other ways to install, more servers, updating, uninstalling
 - [Deploying an app from Git](docs/deploy-from-git.md)
-- [Activity, users and databases inside PostgreSQL and MySQL](docs/database-users.md)
+- [Activity, users and databases inside PostgreSQL, MySQL and MariaDB](docs/database-users.md)
 - [Terminals in apps and databases](docs/terminal.md)
 - [When a server dies](docs/node-failure.md)
 - [Backing up KubeNice itself](docs/backup-restore.md)

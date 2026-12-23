@@ -2,21 +2,23 @@
 
 [English](../terminal.md) · Tiếng Việt
 
-KubeNice mở được shell trong container đang chạy, ngay trên console. Cài xong hay cập nhật xong thì terminal vẫn tắt. Bật lên rồi thì chỉ admin và những người được cấp quyền mới mở được.
+KubeNice mở được shell trong container đang chạy, ngay trên console. Cài xong thì terminal đang tắt, cập nhật cũng không tự bật lên. Bật lên rồi thì chỉ admin và những người được cấp quyền mới mở được.
 
 Container làm được gì thì shell làm được nấy: đọc biến môi trường, Secret được mount, file. Với container của database thì đó là toàn bộ dữ liệu và mật khẩu, nên chỉ cấp cho ít người.
 
 ## Bật terminal
 
-Cài bằng Helm chart thì chạy:
+Admin vào **Nền tảng → Cài đặt & cập nhật → Terminal → Quản lý terminal** rồi bấm **Bật terminal**. Lúc terminal đang tắt mà admin bấm **Mở terminal** thì cũng thấy nút này. KubeNice tự sửa Helm release của mình rồi khởi động lại, nên console gián đoạn khoảng một phút, còn database và ứng dụng vẫn chạy. Nút **Tắt terminal** nằm cùng chỗ, bấm thì các terminal đang mở bị đóng luôn.
+
+Bật lên là cho KubeNice thêm quyền chạy lệnh trong Pod (`create` trên `pods/exec`), chỉ trong namespace của các project. Người bấm phải có quyền `platform:manage`, trong các vai trò có sẵn thì chỉ Admin có. Audit log ghi lại mỗi lần bật tắt là `platform.terminals.set`.
+
+Nút này dùng chung ServiceAccount với nút cập nhật. Đã đặt [`selfUpdate.enabled=false`](install.md#cập-nhật) thì console hiện lệnh để tự chạy. Thay `<version>` bằng phiên bản đang cài, không thì Helm lấy bản mới nhất:
 
 ```sh
 helm upgrade kubenice oci://ghcr.io/kubenice/charts/kubenice \
-  --namespace kubenice-system --reset-then-reuse-values \
-  --set terminal.enabled=true
+  --namespace kubenice-system --version <version> \
+  --reset-then-reuse-values --set terminal.enabled=true
 ```
-
-Lệnh này cho KubeNice thêm quyền chạy lệnh trong Pod (`create` trên `pods/exec`), chỉ trong namespace của các project. Muốn tắt thì chạy lại lệnh đó với `false`.
 
 Không dùng chart thì đặt `KUBENICE_TERMINAL=true`. User trong kubeconfig khi đó cần quyền `create` trên `pods/exec` ở namespace của các project.
 

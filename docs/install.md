@@ -129,7 +129,7 @@ helm upgrade kubenice oci://ghcr.io/kubenice/charts/kubenice \
 
 Do not leave out `--reset-then-reuse-values`, which needs Helm 3.14 or later. Without it your settings fall back to the defaults, and those can include the storage class, the port and the encryption key. Going back to an older version is not supported.
 
-The update button uses the ServiceAccount `kubenice-updater`, which has the rights of a cluster administrator. Someone who takes over KubeNice could use them. To remove it, set `selfUpdate.enabled=false`; the page then shows the command to run yourself. To stop looking for new versions as well, set `KUBENICE_UPDATE_CHECK=false` ([all settings](configuration.md)).
+The update button and the switch for [terminals](terminal.md) use the ServiceAccount `kubenice-updater`, which has the rights of a cluster administrator. Someone who takes over KubeNice could use them. To remove it, set `selfUpdate.enabled=false`; the console then shows the command to run yourself. To stop looking for new versions as well, set `KUBENICE_UPDATE_CHECK=false` ([all settings](configuration.md)).
 
 ## KubeNice's SSH key
 

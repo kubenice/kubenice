@@ -61,7 +61,7 @@ Backup chạy theo lịch, restore ra một database mới. Engine nào hỗ tr�
 
 ![Những query chậm nhất của một database PostgreSQL](docs/images/database-vi.png)
 
-Database nào cũng có sẵn biểu đồ và log. Với PostgreSQL và MySQL, console còn cho thấy ai đang kết nối, session nào đang chặn session khác, query nào tốn thời gian. Thấy query có vấn đề thì hủy luôn tại chỗ. Cảnh báo gửi qua Telegram hoặc webhook.
+Database nào cũng có sẵn biểu đồ và log. Với PostgreSQL, MySQL và MariaDB, console còn cho thấy ai đang kết nối, session nào đang chặn session khác, query nào tốn thời gian. Thấy query có vấn đề thì hủy luôn tại chỗ. Cảnh báo gửi qua Telegram hoặc webhook.
 
 ### Chạy ứng dụng ngay bên cạnh
 
@@ -90,7 +90,7 @@ Ai xem được gì, sửa được gì là theo project và vai trò, mọi tha
 
 - [Cài KubeNice](docs/vi/install.md): các cách cài khác, thêm server, cập nhật, gỡ bỏ
 - [Deploy ứng dụng từ Git](docs/vi/deploy-from-git.md)
-- [Hoạt động, user và database bên trong PostgreSQL và MySQL](docs/vi/database-users.md)
+- [Hoạt động, user và database bên trong PostgreSQL, MySQL và MariaDB](docs/vi/database-users.md)
 - [Terminal trong ứng dụng và database](docs/vi/terminal.md)
 - [Khi một server chết](docs/vi/node-failure.md)
 - [Backup dữ liệu của chính KubeNice](docs/vi/backup-restore.md)

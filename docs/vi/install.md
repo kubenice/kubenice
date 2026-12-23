@@ -129,7 +129,7 @@ helm upgrade kubenice oci://ghcr.io/kubenice/charts/kubenice \
 
 Đừng bỏ `--reset-then-reuse-values` (cần Helm 3.14 trở lên). Thiếu nó thì các giá trị đã đặt trở về mặc định, trong đó có thể có storage class, port và encryption key. Không quay về bản cũ hơn được.
 
-Nút cập nhật dùng ServiceAccount `kubenice-updater`, có quyền quản trị cả cluster. Ai chiếm được KubeNice thì dùng được quyền đó. Muốn bỏ thì đặt `selfUpdate.enabled=false`, khi đó trang này hiện lệnh để tự chạy. Muốn KubeNice thôi tìm bản mới thì đặt thêm `KUBENICE_UPDATE_CHECK=false` ([toàn bộ cài đặt](configuration.md)).
+Nút cập nhật và nút bật tắt [terminal](terminal.md) dùng ServiceAccount `kubenice-updater`, có quyền quản trị cả cluster. Ai chiếm được KubeNice thì dùng được quyền đó. Muốn bỏ thì đặt `selfUpdate.enabled=false`, khi đó console hiện lệnh để tự chạy. Muốn KubeNice thôi tìm bản mới thì đặt thêm `KUBENICE_UPDATE_CHECK=false` ([toàn bộ cài đặt](configuration.md)).
 
 ## SSH key của KubeNice
 

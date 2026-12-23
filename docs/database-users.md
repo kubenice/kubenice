@@ -1,8 +1,8 @@
-# Activity, users and databases inside PostgreSQL and MySQL
+# Activity, users and databases inside PostgreSQL, MySQL and MariaDB
 
 English · [Tiếng Việt](vi/database-users.md)
 
-The page of a PostgreSQL or MySQL database has two tabs that look inside it. **Activity** shows who is connected and which queries take the time. **Users** gives each application its own user and database, so that none of them has to connect as `postgres` or `root`.
+The page of a PostgreSQL, MySQL or MariaDB database has two tabs that look inside it. **Activity** shows who is connected and which queries take the time. **Users** gives each application its own user and database, so that none of them has to connect as `postgres` or `root`.
 
 KubeNice connects through the Kubernetes API with the database's own system account, so the database does not have to be exposed. It must be running.
 
@@ -23,6 +23,8 @@ MySQL counts queries only while its parameter `performance_schema` is on, and Ku
 
 While it is off you still see the sessions, but MySQL does not say which one holds a lock.
 
+In MariaDB it is off too, whatever the memory, and is turned on in the same way. MariaDB doesn't need it to say who holds the lock on a row. It never says who holds the lock on a whole table.
+
 PostgreSQL needs the extension `pg_stat_statements` in the database `postgres`. KubeBlocks installs it.
 
 ## Give an application its own user
@@ -35,7 +37,7 @@ For an application deployed with KubeNice you do not have to copy the password: 
 
 ### A new database for a new application
 
-An application template that needs MySQL or PostgreSQL, such as WordPress, can bring its database along. In its form choose **New MySQL database for this application**, or leave it: it is already chosen when the project has no database the application could use. You can change the name, the memory and the disk there.
+An application template that needs a database, such as WordPress, can bring it along. In its form choose **New MySQL database for this application**, or leave it: it is already chosen when the project has no database the application could use. You can change the name, the memory and the disk there.
 
 One **Deploy** creates the database and the application. KubeNice creates the application's user once the database runs, and the application starts by itself after that, so you can close the page. Until then the application's page says which database it waits for.
 
@@ -46,7 +48,7 @@ A user has one of two kinds of access to a database:
 - **Full** can create, change and delete its tables and data. In PostgreSQL only the user a database was created for can have it.
 - **Read** can read everything, including tables the database's owner creates later.
 
-Users and access made in a SQL client are listed too. KubeNice shows access it cannot call full or read as custom, and does not remove it.
+Users and access made in a SQL client are listed too. KubeNice shows access it cannot call full or read as custom, and does not remove it. In MariaDB this includes what the role `PUBLIC` may do, because every user has it.
 
 After you reset a password, applications keep using the old one until they restart.
 
@@ -54,7 +56,7 @@ MySQL databases that run behind ProxySQL list their users, but you cannot change
 
 ## Delete a user or a database
 
-Both ask you to type the name. KubeNice refuses to delete a user while an application in the project is bound to it, and in PostgreSQL also while it owns a database or anything else.
+Both ask you to type the name, and both end the sessions that are still open, in a MariaDB cluster on every server. KubeNice refuses to delete a user while an application in the project is bound to it, and in PostgreSQL also while it owns a database or anything else.
 
 Dropping a database deletes its data, and only a backup brings it back. It is refused while the database's termination policy is `DoNotTerminate`.
 

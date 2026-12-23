@@ -2,21 +2,23 @@
 
 English · [Tiếng Việt](vi/terminal.md)
 
-KubeNice can open a shell in a running container from the console. Terminals are off after installation and after an update. Once they are on, only administrators and the people you name can open one.
+KubeNice can open a shell in a running container from the console. Terminals are off after installation, and an update does not turn them on. Once they are on, only administrators and the people you name can open one.
 
 A shell can do whatever its container can: read environment variables, mounted Secrets and files. In a database container that means all data and passwords. Give this access to few people.
 
 ## Turning terminals on
 
-With the Helm chart:
+An administrator opens **Platform → Setup & updates → Terminals → Manage terminals** and chooses **Turn on terminals**. The same button appears when an administrator chooses **Open terminal** while they are off. KubeNice then changes its own Helm release and restarts, so the console is away for about a minute. Databases and apps keep running. **Turn off terminals** is in the same place; it ends the terminals that are open.
+
+Turning them on also allows KubeNice to run commands in Pods (`create` on `pods/exec`) in the namespaces of your projects, and nowhere else. It needs the permission `platform:manage`, which only Admin has among the built-in roles, and the audit log records it as `platform.terminals.set`.
+
+The button uses the same ServiceAccount as the update button. With [`selfUpdate.enabled=false`](install.md#update) the console shows the command to run instead. Put the version you have in place of `<version>`, because Helm otherwise takes the newest one:
 
 ```sh
 helm upgrade kubenice oci://ghcr.io/kubenice/charts/kubenice \
-  --namespace kubenice-system --reset-then-reuse-values \
-  --set terminal.enabled=true
+  --namespace kubenice-system --version <version> \
+  --reset-then-reuse-values --set terminal.enabled=true
 ```
-
-This also allows KubeNice to run commands in Pods (`create` on `pods/exec`) in the namespaces of your projects, and nowhere else. To turn terminals off, run the same command with `false`.
 
 Without the chart, set `KUBENICE_TERMINAL=true`. The kubeconfig user then needs `create` on `pods/exec` in the project namespaces.
 
@@ -49,7 +51,7 @@ KubeNice runs `bash` when the container has it and `sh` otherwise. An image with
 
 ## What is recorded
 
-The audit log holds `terminal.open` for every attempt, refused ones too, and `terminal.close` with the duration and the reason. Both name the person, their address, the Pod and the container. KubeNice does not record what is typed or shown.
+The audit log holds `platform.terminals.set` when somebody turns terminals on or off, `terminal.open` for every attempt, refused ones too, and `terminal.close` with the duration and the reason. Both name the person, their address, the Pod and the container. KubeNice does not record what is typed or shown.
 
 ## Behind a proxy
 
