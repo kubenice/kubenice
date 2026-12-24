@@ -55,7 +55,7 @@ You can read [the script](https://github.com/kubenice/kubenice/blob/main/install
 
 Create any of the twelve engines above without writing YAML. Scale it, switch to a replica, grow its volume or upgrade it, and leave what can wait for a weekly maintenance window. Another 34 engines, ClickHouse and Elasticsearch among them, can be installed for people who write KubeBlocks manifests.
 
-Back up on a schedule and restore into a new database. Engines that support it can go back to a point in time.
+Back up on a schedule and restore into a new database. PostgreSQL, MySQL, MariaDB, MongoDB and Redis can also [go back to a point in time](docs/point-in-time.md), such as the second before a table was dropped.
 
 ### Find out why it is slow
 
@@ -92,6 +92,7 @@ Projects and roles decide who sees and changes what, and the audit log keeps eve
 - [Deploying an app from Git](docs/deploy-from-git.md)
 - [Activity, users and databases inside PostgreSQL, MySQL and MariaDB](docs/database-users.md)
 - [Terminals in apps and databases](docs/terminal.md)
+- [Going back to a point in time](docs/point-in-time.md)
 - [When a server dies](docs/node-failure.md)
 - [Backing up KubeNice itself](docs/backup-restore.md)
 - [All settings](docs/configuration.md)

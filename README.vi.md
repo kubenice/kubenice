@@ -55,7 +55,7 @@ Muốn xem trước script làm gì thì đọc [ở đây](https://github.com/k
 
 Cả mười hai engine ở trên đều tạo được mà không phải viết YAML. Tăng cấu hình, chuyển sang replica, nới ổ đĩa, nâng version cũng bấm trên web, việc nào chưa gấp thì để dành đến khung giờ bảo trì hằng tuần. Ngoài ra còn cài được 34 engine nữa, như ClickHouse và Elasticsearch, cho ai quen viết manifest của KubeBlocks.
 
-Backup chạy theo lịch, restore ra một database mới. Engine nào hỗ trợ thì quay lại được một thời điểm bất kỳ.
+Backup chạy theo lịch, restore ra một database mới. PostgreSQL, MySQL, MariaDB, MongoDB và Redis còn [quay lại được một thời điểm](docs/vi/point-in-time.md), như giây ngay trước lúc lỡ tay xoá bảng.
 
 ### Biết vì sao database chậm
 
@@ -92,6 +92,7 @@ Ai xem được gì, sửa được gì là theo project và vai trò, mọi tha
 - [Deploy ứng dụng từ Git](docs/vi/deploy-from-git.md)
 - [Hoạt động, user và database bên trong PostgreSQL, MySQL và MariaDB](docs/vi/database-users.md)
 - [Terminal trong ứng dụng và database](docs/vi/terminal.md)
+- [Quay lại một thời điểm](docs/vi/point-in-time.md)
 - [Khi một server chết](docs/vi/node-failure.md)
 - [Backup dữ liệu của chính KubeNice](docs/vi/backup-restore.md)
 - [Toàn bộ cài đặt](docs/vi/configuration.md)
